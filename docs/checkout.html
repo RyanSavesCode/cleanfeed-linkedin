@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — CleanFeed Pro ($4.99 One-Time)</title>
+  <meta name="description" content="Unlock CleanFeed Pro for LinkedIn with a one-time $4.99 payment. Instant license key delivery, lifetime updates, up to 5 browsers." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #263248;
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top right, rgba(20,184,166,0.12), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.55;
+    }
+    .container { max-width: 820px; margin: 0 auto; padding: 0 20px; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; color: var(--text); text-decoration: none; }
+    .brand-icon {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: linear-gradient(135deg, #0a66c2, #0d9488);
+      display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #fff;
+    }
+    .back { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .back:hover { color: var(--text); }
+
+    .grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px;
+      margin: 40px 0 36px; align-items: start;
+    }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 26px;
+    }
+    .card.highlight { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(20,184,166,0.22); }
+    .pill {
+      display: inline-block; padding: 3px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: #5eead4; font-size: 12px; font-weight: 600; margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.15; }
+    .sub { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
+    .price-row { display: flex; align-items: baseline; gap: 10px; margin: 12px 0 18px; }
+    .price { font-size: 40px; font-weight: 800; }
+    .price-note { color: var(--muted); font-size: 14px; }
+    ul.features { list-style: none; padding: 0; margin: 0 0 22px; }
+    ul.features li { padding: 6px 0; font-size: 14px; color: #e2e8f0; }
+    ul.features li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+
+    .btn-pay {
+      display: block; width: 100%; text-align: center;
+      padding: 13px 18px; border-radius: 9px; border: 0;
+      background: var(--accent); color: #042f2e; font-size: 15px; font-weight: 700;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-pay:hover { filter: brightness(1.08); }
+    .secure-note {
+      margin-top: 12px; font-size: 12px; color: var(--muted); text-align: center;
+    }
+
+    h2 { margin: 0 0 12px; font-size: 16px; }
+    ol.steps { padding-left: 18px; margin: 0 0 20px; color: #cbd5e1; font-size: 14px; }
+    ol.steps li { margin-bottom: 8px; }
+    .policy {
+      padding-top: 16px; border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--muted);
+    }
+    .policy strong { color: #e2e8f0; }
+    footer {
+      border-top: 1px solid var(--border); padding: 24px 0 40px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      color: var(--muted); font-size: 13px;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="index.html">
+        <span class="brand-icon">C</span>
+        CleanFeed for LinkedIn
+      </a>
+      <a class="back" href="index.html">← Back to overview</a>
+    </header>
+
+    <main class="grid">
+      <section class="card highlight">
+        <span class="pill">Lifetime License · No Subscription</span>
+        <h1>CleanFeed Pro</h1>
+        <p class="sub">One-time purchase. Instant license key delivered by email.</p>
+
+        <div class="price-row">
+          <span class="price">$4.99</span>
+          <span class="price-note">USD one-time · up to 5 browsers</span>
+        </div>
+
+        <ul class="features">
+          <li>Focus Mode — hide the entire LinkedIn home feed, keep Search, Jobs &amp; Messages</li>
+          <li>Custom keyword &amp; phrase muting (unlimited words)</li>
+          <li>1-click mute packs: Engagement Bait, Humblebrags &amp; AI Hype</li>
+          <li>Hide polls, reposts, work anniversaries &amp; "liked/commented by" posts</li>
+          <li>All future CleanFeed Pro updates included</li>
+        </ul>
+
+        <!-- Replace href with your Lemon Squeezy Checkout URL (add ?embed=1 for overlay) -->
+        <a
+          id="lsCheckoutBtn"
+          class="btn-pay lemonsqueezy-button"
+          href="https://your-store.lemonsqueezy.com/checkout/buy/REPLACE_WITH_VARIANT_ID?embed=1"
+        >
+          Pay $4.99 — Unlock CleanFeed Pro
+        </a>
+        <div class="secure-note">
+          Secure checkout &amp; global tax handling powered by Lemon Squeezy (Card, Apple Pay, PayPal).
+        </div>
+      </section>
+
+      <aside class="card">
+        <h2>How activation works</h2>
+        <ol class="steps">
+          <li>Complete checkout ($4.99 one-time).</li>
+          <li>Copy the license key from your confirmation screen or email receipt.</li>
+          <li>Click the <strong>CleanFeed</strong> icon in Chrome → <strong>Have a key?</strong> → paste &amp; click <strong>Activate</strong>.</li>
+        </ol>
+
+        <div class="policy">
+          <p><strong>30-Day Refund Guarantee:</strong> If CleanFeed Pro doesn't work as expected, reply to your Lemon Squeezy receipt or open a GitHub issue within 30 days for a full refund.</p>
+          <p><strong>Terms:</strong> Each license key activates on up to 5 personal browsers. CleanFeed is an independent extension and is not affiliated with LinkedIn Corporation.</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <span>CleanFeed for LinkedIn</span>
+      <div style="display:flex; gap:16px;">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://github.com/RyanSavesCode/cleanfeed-linkedin" target="_blank" rel="noopener">Support / GitHub</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Official Lemon Squeezy Checkout Overlay script -->
+  <script src="https://app.lemonsqueezy.com/js/lemon.js" defer></script>
+</body>
+</html>
