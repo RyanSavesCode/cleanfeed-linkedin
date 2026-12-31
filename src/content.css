@@ -1,0 +1,58 @@
+/* Hidden feed items */
+[data-cleanfeed-hidden="true"] {
+  display: none !important;
+}
+
+/* Always hide known ad banners & promoted iframes when Promoted filter is active */
+html[data-cf-enabled="true"][data-cf-hide-promoted="true"] .ad-banner-container,
+html[data-cf-enabled="true"][data-cf-hide-promoted="true"] .ads-container,
+html[data-cf-enabled="true"][data-cf-hide-promoted="true"] iframe[title*="advertisement" i],
+html[data-cf-enabled="true"][data-cf-hide-promoted="true"] [data-ad-banner],
+html[data-cf-enabled="true"][data-cf-hide-promoted="true"] .feed-shared-ad-banner {
+  display: none !important;
+}
+
+/* Hide LinkedIn News & Puzzles right sidebar */
+html[data-cf-enabled="true"][data-cf-hide-news="true"] #feed-news-module,
+html[data-cf-enabled="true"][data-cf-hide-news="true"] .news-module,
+html[data-cf-enabled="true"][data-cf-hide-news="true"] [data-view-name="news-module"],
+html[data-cf-enabled="true"][data-cf-hide-news="true"] aside.scaffold-layout__aside section[aria-label*="LinkedIn News" i],
+html[data-cf-enabled="true"][data-cf-hide-news="true"] .games-entrypoints-module {
+  display: none !important;
+}
+
+/* Hide Messaging overlay dock */
+html[data-cf-enabled="true"][data-cf-hide-messaging="true"] #msg-overlay,
+html[data-cf-enabled="true"][data-cf-hide-messaging="true"] .msg-overlay-list-bubble {
+  display: none !important;
+}
+
+/* Focus Mode (Pro): Hide the main home feed stream cleanly */
+html[data-cf-enabled="true"][data-cf-focus-mode="true"][data-cf-is-feed="true"] .scaffold-finite-scroll,
+html[data-cf-enabled="true"][data-cf-focus-mode="true"][data-cf-is-feed="true"] [data-testid="mainFeed"],
+html[data-cf-enabled="true"][data-cf-focus-mode="true"][data-cf-is-feed="true"] .feed-shared-update-v2 {
+  display: none !important;
+}
+
+.cleanfeed-focus-banner {
+  margin: 16px 0;
+  padding: 24px 20px;
+  border-radius: 10px;
+  border: 1px solid rgba(10, 102, 194, 0.25);
+  background: linear-gradient(135deg, rgba(10, 102, 194, 0.06), rgba(13, 148, 136, 0.06));
+  color: #1e293b;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  text-align: center;
+}
+
+.cleanfeed-focus-banner h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.cleanfeed-focus-banner p {
+  margin: 0;
+  font-size: 13px;
+  color: #475569;
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CleanFeed for LinkedIn</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="CleanFeed" class="logo" />
+        <div>
+          <h1>CleanFeed <span id="proBadge" class="badge hidden">PRO</span></h1>
+          <p class="subtitle">LinkedIn distraction blocker</p>
+        </div>
+      </div>
+      <label class="switch" title="Enable CleanFeed">
+        <input type="checkbox" id="toggle-enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="stats-bar">
+      <div class="stat">
+        <span id="stat-total" class="stat-num">0</span>
+        <span class="stat-label">Total blocked</span>
+      </div>
+      <div class="stat">
+        <span id="stat-session" class="stat-num">0</span>
+        <span class="stat-label">This session</span>
+      </div>
+    </section>
+
+    <main id="controls">
+      <section class="card">
+        <h2>Free Filters</h2>
+        <div class="row">
+          <span>Promoted &amp; sponsored ads</span>
+          <label class="switch"><input type="checkbox" data-setting="hidePromoted" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Suggested &amp; recommended posts</span>
+          <label class="switch"><input type="checkbox" data-setting="hideSuggested" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>LinkedIn News &amp; Puzzles sidebar</span>
+          <label class="switch"><input type="checkbox" data-setting="hideNewsSidebar" /><span class="slider"></span></label>
+        </div>
+        <div class="row">
+          <span>Messaging overlay dock</span>
+          <label class="switch"><input type="checkbox" data-setting="hideMessagingDock" /><span class="slider"></span></label>
+        </div>
+      </section>
+
+      <section class="card pro-card" id="proSection">
+        <div class="section-head">
+          <h2>Pro Filters</h2>
+          <span class="pro-tag" id="proPriceTag">$4.99 one-time</span>
+        </div>
+
+        <div class="row pro-row">
+          <span>Focus Mode (hide entire feed)</span>
+          <label class="switch"><input type="checkbox" data-setting="focusMode" data-pro="true" /><span class="slider"></span></label>
+        </div>
+        <div class="row pro-row">
+          <span>Hide polls</span>
+          <label class="switch"><input type="checkbox" data-setting="hidePolls" data-pro="true" /><span class="slider"></span></label>
+        </div>
+        <div class="row pro-row">
+          <span>Hide reposts</span>
+          <label class="switch"><input type="checkbox" data-setting="hideReposts" data-pro="true" /><span class="slider"></span></label>
+        </div>
+        <div class="row pro-row">
+          <span>Hide work anniversaries</span>
+          <label class="switch"><input type="checkbox" data-setting="hideCelebrations" data-pro="true" /><span class="slider"></span></label>
+        </div>
+        <div class="row pro-row">
+          <span>Hide "liked / commented by"</span>
+          <label class="switch"><input type="checkbox" data-setting="hideSocialActivity" data-pro="true" /><span class="slider"></span></label>
+        </div>
+
+        <div class="keywords-block pro-row">
+          <div class="kw-label">Muted keywords &amp; phrases</div>
+          <div class="kw-input-row">
+            <input type="text" id="keywordInput" placeholder='e.g. "humbled to announce"' />
+            <button id="addKeywordBtn" class="btn-small" type="button">Add</button>
+          </div>
+          <div class="presets" id="presetBar"></div>
+          <div class="chips" id="keywordChips"></div>
+        </div>
+      </section>
+
+      <section class="card license-card" id="upgradeCard">
+        <div class="upgrade-copy">
+          <strong>Unlock CleanFeed Pro</strong>
+          <p>One-time payment. Lifetime keyword muting, Focus Mode, and clutter filters.</p>
+        </div>
+        <div class="upgrade-actions">
+          <a id="buyProLink" href="#" target="_blank" rel="noopener" class="btn-primary">Get Pro — $4.99</a>
+          <button id="toggleKeyBox" class="btn-ghost" type="button">Have a key?</button>
+        </div>
+        <div id="licenseBox" class="license-box hidden">
+          <input type="text" id="licenseInput" placeholder="Paste license key..." />
+          <button id="activateBtn" class="btn-primary" type="button">Activate</button>
+          <p id="licenseStatus" class="status-msg"></p>
+        </div>
+      </section>
+
+      <div id="proFooter" class="pro-footer hidden">
+        <span>CleanFeed Pro active</span>
+        <button id="deactivateBtn" class="link-btn" type="button">Remove key</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

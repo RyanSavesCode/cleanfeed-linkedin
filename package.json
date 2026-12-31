@@ -1,0 +1,10 @@
+{
+  "name": "cleanfeed-linkedin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Manifest V3 Chrome extension to hide LinkedIn ads, promoted posts, and distractions.",
+  "scripts": {
+    "test": "node --test test/classifier.test.mjs",
+    "package": "bash scripts/package.sh"
+  }
+}
