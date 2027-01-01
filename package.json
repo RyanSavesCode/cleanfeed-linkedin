@@ -5,6 +5,12 @@
   "description": "Manifest V3 Chrome extension to hide LinkedIn ads, promoted posts, and distractions.",
   "scripts": {
     "test": "node --test test/classifier.test.mjs",
-    "package": "bash scripts/package.sh"
+    "package": "bash scripts/package.sh",
+    "start:server": "node server/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "stripe": "^23.4.0"
   }
 }
