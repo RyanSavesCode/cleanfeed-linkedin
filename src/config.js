@@ -7,9 +7,9 @@
   const CleanFeedConfig = {
     PRODUCT_NAME: "CleanFeed Pro",
     PRICE_LABEL: "$4.99 one-time",
-    CHECKOUT_URL: "https://yourname.gumroad.com/l/cleanfeed-pro",
+    CHECKOUT_URL: "https://fountainpot.gumroad.com/l/xkvtao",
     GUMROAD_VERIFY_API: "https://api.gumroad.com/v2/licenses/verify",
-    GUMROAD_PRODUCT_ID: "REPLACE_WITH_GUMROAD_PRODUCT_ID",
+    GUMROAD_PRODUCT_ID: "9BvJ-faiEOc56OlOqJ9k4Q==",
     MAX_ACTIVATIONS: 5,
     SUPPORT_EMAIL: "support@yourdomain.com"
   };

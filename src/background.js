@@ -25,18 +25,6 @@ async function activateLicenseKey(licenseKey) {
     return { ok: false, error: "Please enter a license key." };
   }
 
-  // Local test key for development preview before connecting Gumroad
-  if (key === "CLEANFEED-DEV-PRO") {
-    const license = {
-      isPro: true,
-      licenseKey: key,
-      instanceId: "dev-local",
-      validatedAt: Date.now()
-    };
-    await chrome.storage.sync.set({ license });
-    return { ok: true, license };
-  }
-
   if (!GUMROAD_PRODUCT_ID || GUMROAD_PRODUCT_ID === "REPLACE_WITH_GUMROAD_PRODUCT_ID") {
     return { ok: false, error: "Gumroad Product ID is not configured yet in src/config.js." };
   }
