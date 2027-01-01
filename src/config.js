@@ -1,16 +1,16 @@
-// Payment & licensing configuration.
+// Gumroad payment & licensing configuration.
 // Before publishing to the Chrome Web Store:
-// 1. Create a $4.99 one-time product in Lemon Squeezy with License Keys enabled.
-// 2. Replace CHECKOUT_URL with your Lemon Squeezy checkout link.
-// 3. Optionally set EXPECTED_STORE_ID / EXPECTED_PRODUCT_ID to lock validation to your product.
+// 1. Create a $4.99 Digital Product on Gumroad and toggle "Generate a unique license key per sale" ON.
+// 2. Replace CHECKOUT_URL with your Gumroad product URL (e.g. https://yourname.gumroad.com/l/cleanfeed-pro).
+// 3. Replace GUMROAD_PRODUCT_ID with the Product ID shown under Gumroad's License Key settings.
 (function (root) {
   const CleanFeedConfig = {
     PRODUCT_NAME: "CleanFeed Pro",
     PRICE_LABEL: "$4.99 one-time",
-    CHECKOUT_URL: "https://your-store.lemonsqueezy.com/checkout/buy/REPLACE_WITH_VARIANT_ID",
-    LEMON_SQUEEZY_API: "https://api.lemonsqueezy.com/v1/licenses",
-    EXPECTED_STORE_ID: null,
-    EXPECTED_PRODUCT_ID: null,
+    CHECKOUT_URL: "https://yourname.gumroad.com/l/cleanfeed-pro",
+    GUMROAD_VERIFY_API: "https://api.gumroad.com/v2/licenses/verify",
+    GUMROAD_PRODUCT_ID: "REPLACE_WITH_GUMROAD_PRODUCT_ID",
+    MAX_ACTIVATIONS: 5,
     SUPPORT_EMAIL: "support@yourdomain.com"
   };
 

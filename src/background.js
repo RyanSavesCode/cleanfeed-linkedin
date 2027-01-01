@@ -1,7 +1,7 @@
 importScripts("config.js", "defaults.js");
 
 const { DEFAULT_SETTINGS, DEFAULT_LICENSE, DEFAULT_STATS } = globalThis.CleanFeedDefaults;
-const { LEMON_SQUEEZY_API, EXPECTED_STORE_ID, EXPECTED_PRODUCT_ID } = globalThis.CleanFeedConfig;
+const { GUMROAD_VERIFY_API, GUMROAD_PRODUCT_ID, MAX_ACTIVATIONS } = globalThis.CleanFeedConfig;
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.storage.sync.get(["settings", "license"], (data) => {
@@ -25,7 +25,7 @@ async function activateLicenseKey(licenseKey) {
     return { ok: false, error: "Please enter a license key." };
   }
 
-  // Local test key for development preview before connecting Lemon Squeezy
+  // Local test key for development preview before connecting Gumroad
   if (key === "CLEANFEED-DEV-PRO") {
     const license = {
       isPro: true,
@@ -37,12 +37,17 @@ async function activateLicenseKey(licenseKey) {
     return { ok: true, license };
   }
 
+  if (!GUMROAD_PRODUCT_ID || GUMROAD_PRODUCT_ID === "REPLACE_WITH_GUMROAD_PRODUCT_ID") {
+    return { ok: false, error: "Gumroad Product ID is not configured yet in src/config.js." };
+  }
+
   try {
     const body = new URLSearchParams({
+      product_id: GUMROAD_PRODUCT_ID,
       license_key: key,
-      instance_name: "CleanFeed Chrome Extension"
+      increment_uses_count: "true"
     });
-    const res = await fetch(`${LEMON_SQUEEZY_API}/activate`, {
+    const res = await fetch(GUMROAD_VERIFY_API, {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -52,21 +57,22 @@ async function activateLicenseKey(licenseKey) {
     });
     const data = await res.json();
 
-    if (!res.ok || !data.activated) {
-      return { ok: false, error: data.error || "Invalid or already used license key." };
+    if (!res.ok || !data.success) {
+      return { ok: false, error: data.message || "Invalid license key." };
     }
 
-    if (EXPECTED_STORE_ID && String(data.meta?.store_id) !== String(EXPECTED_STORE_ID)) {
-      return { ok: false, error: "License key does not belong to this store." };
+    if (data.purchase?.refunded || data.purchase?.chargebacked) {
+      return { ok: false, error: "This license key was refunded." };
     }
-    if (EXPECTED_PRODUCT_ID && String(data.meta?.product_id) !== String(EXPECTED_PRODUCT_ID)) {
-      return { ok: false, error: "License key is for a different product." };
+
+    if (MAX_ACTIVATIONS && typeof data.uses === "number" && data.uses > MAX_ACTIVATIONS) {
+      return { ok: false, error: `License key activation limit (${MAX_ACTIVATIONS}) reached.` };
     }
 
     const license = {
       isPro: true,
       licenseKey: key,
-      instanceId: data.instance?.id || "",
+      instanceId: data.purchase?.id || "",
       validatedAt: Date.now()
     };
     await chrome.storage.sync.set({ license });
